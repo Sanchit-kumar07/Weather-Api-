@@ -1,0 +1,299 @@
+/* ============================================
+   ASYNC WEATHER TRACKER - STYLES
+   Clean, readable CSS with logical organization
+   ============================================ */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Header Section */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Search Section */
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#cityInput {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+#cityInput:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+#searchBtn {
+    padding: 12px 30px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#searchBtn:hover {
+    background: #5568d3;
+}
+
+#searchBtn:active {
+    transform: scale(0.98);
+}
+
+#searchBtn:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+/* Messages */
+.error-message,
+.success-message {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid;
+    display: none;
+}
+
+.error-message {
+    background: #fee;
+    color: #c33;
+    border-left-color: #c33;
+}
+
+.success-message {
+    background: #efe;
+    color: #3c3;
+    border-left-color: #3c3;
+}
+
+.error-message.show,
+.success-message.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Weather Display */
+.weather-display {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.weather-display.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.city-name {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.weather-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.weather-item {
+    text-align: center;
+}
+
+.weather-item label {
+    display: block;
+    color: #666;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.weather-item value {
+    display: block;
+    font-size: 24px;
+    color: #667eea;
+    font-weight: 700;
+}
+
+/* History Section */
+.history-section {
+    margin-bottom: 30px;
+}
+
+.history-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-item {
+    background: #e8eaf6;
+    color: #667eea;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 13px;
+    font-weight: 500;
+    border: 2px solid transparent;
+}
+
+.history-item:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.history-empty {
+    color: #999;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* Console Section */
+.console-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #ddd;
+}
+
+.console-section h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.console-output {
+    background: #1e1e1e;
+    color: #0f0;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+.console-log {
+    margin: 3px 0;
+}
+
+.console-info {
+    color: #0f0;
+}
+
+.console-warn {
+    color: #ff0;
+}
+
+.console-error {
+    color: #f00;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+    .container {
+        padding: 25px;
+    }
+
+    .weather-info {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    #searchBtn {
+        padding: 12px 20px;
+    }
+}
